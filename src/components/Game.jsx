@@ -1,30 +1,34 @@
+import { useState, useEffect } from 'react'
+
 function Game() {
+    const [ image, setImage ] = useState({})
+    const [ items, setItems ] = useState([{}])
 
-    const characters = [
-        { name: 'Waldo', x: 2560, y: 1340 },
-        { name: 'Wilma', x: 3030, y: 430 },
-        { name: 'The Wizard', x: 350, y: 1420 },
-        { name: 'Odlaw', x: 3270, y: 1200 }
-    ]
+    useEffect(() => {
+        async function fetchData() {
+            const response = await fetch('http://localhost:3000/image/alibaba')
+            const json = await response.json()
+            setImage(json.image)
+            setItems(json.items)
+        }
+        fetchData()
+    }, [])
 
-    function findCharacter(x, y, c) {
-        if (x > c.x - 30 && x < c.x + 30
-        && y > c.y - 30 && y < c.y + 30) return true
+    function findItem(x, y, i) {
+        if (x > i.x - 30 && x < i.x + 30
+        && y > i.y - 30 && y < i.y + 30) return true
         else return false
     }
 
-    function logCoordinates(event) {
+    function handleClick(event) {
         const x = event.pageX
         const y = event.pageY
-        console.log(x)
-        console.log(y)
-        const character = characters.find(c => findCharacter(x, y, c))
-        if (character === undefined) return
-        console.log(`You found ${character.name}!`)
+        const item = items.find(i => findItem(x, y, i))
+        if (item === undefined) return
     }
 
     return (
-        <img src='https://i.imgur.com/91qfVY7.jpeg' alt='' onClick={logCoordinates} className='image' />
+        <img src={image.url} alt='' onClick={handleClick} className='image' />
     )
 }
 
