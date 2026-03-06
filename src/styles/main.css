@@ -18,8 +18,23 @@
     transition: transform 1s ease;
 }
 
-.result-animate {
+.result.animate {
     transform: translateY(150px);
+}
+
+.select {
+    display: none;
+    color: white;
+    background-color: hsl(240 80 20);
+    border: 5px solid hsl(240 100 10);
+    padding: 20px 40px;
+    box-shadow: 0 0 10px 10px #0004;
+    border-radius: 30px;
+    position: fixed;
+}
+
+.select.display {
+    display: block;
 }
 
 .image {

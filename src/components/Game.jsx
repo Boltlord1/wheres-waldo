@@ -4,6 +4,7 @@ function Game() {
     const [ image, setImage ] = useState({})
     const [ items, setItems ] = useState([])
 
+    let coordinates = [0, 0]
     let timeout = false
 
     useEffect(() => {
@@ -16,36 +17,42 @@ function Game() {
         fetchData()
     }, [])
 
-    function findItem(x, y, i) {
-        if (i.found) return false
-        if (x > i.x - 30 && x < i.x + 30
-        && y > i.y - 30 && y < i.y + 30) return true
-        return false
+    async function clickImage(event) {
+        coordinates = [event.pageX, event.pageY]
+        const list = document.querySelector('.select')
+        list.classList.add('display')
+        list.style.left = `${event.clientX}px`
+        list.style.top = `${event.clientY}px`
     }
 
-    function handleClick(event) {
-        const x = event.pageX
-        const y = event.pageY
-        const item = items.find(i => findItem(x, y, i))
-        if (item === undefined) return
-        item.found = true
-        const div = document.querySelector('.result')
-        const header = div.querySelector('h2')
+    async function verifyClick(event, item) {
+        const [ x, y ] = coordinates
+        const response = await fetch('http://localhost:3000/image/alibaba', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ x, y, item: item.id })
+        })
+        const json = await response.json()
+        const list = document.querySelector('.select')
+        list.classList.remove('display')
+        if (json === false) return
+        const header = document.querySelector('.result')
         header.textContent = `You found ${item.name}!`
-        div.classList.add('result-animate')
-        if (timeout !== false) {
-            clearTimeout(timeout)
-        }
+        header.classList.add('animate')
+        if (timeout !== false) clearTimeout(timeout)
         timeout = setTimeout(() => {
-            div.classList.remove('result-animate')
+            header.classList.remove('animate')
             timeout = false
-        }, 2000);
+        }, 3000)
     }
 
     return (
         <>
-        <div className='result'><h2>Found anything yet?</h2></div>
-        <img src={image.url} alt='' onClick={handleClick} className='image' />
+        <h2 className='result'>Found anything yet?</h2>
+        <div className='select'>
+            {items.map((item) => <button key={item.id} onClick={(e) => verifyClick(e, item)}>{item.name}</button>)}
+        </div>
+        <img src={image.url} alt='' onClick={clickImage} className='image' />
         </>
     )
 }
