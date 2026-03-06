@@ -1,6 +1,25 @@
 * {
     margin: 0;
     padding: 0;
+    font-family: sans-serif;
+}
+
+.result {
+    color: white;
+    background-color: hsl(240 80 20);
+    font-size: 1.5rem;
+    border: 5px solid hsl(240 100 10);
+    padding: 20px 40px;
+    box-shadow: 0 0 10px 10px #0004;
+    border-radius: 30px;
+    position: fixed;
+    top: -100px;
+    justify-self: center;
+    transition: transform 1s ease;
+}
+
+.result-animate {
+    transform: translateY(150px);
 }
 
 .image {
