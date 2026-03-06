@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
+import { Link, useParams } from 'react-router'
 
 function Game() {
+    const { id } = useParams()
     const [ image, setImage ] = useState({})
     const [ items, setItems ] = useState([])
 
@@ -9,7 +11,7 @@ function Game() {
 
     useEffect(() => {
         async function fetchData() {
-            const response = await fetch('http://localhost:3000/image/alibaba')
+            const response = await fetch(`http://localhost:3000/image/${id}`)
             const json = await response.json()
             setImage(json.image)
             setItems(json.items)
@@ -27,7 +29,7 @@ function Game() {
 
     async function verifyClick(event, item) {
         const [ x, y ] = coordinates
-        const response = await fetch('http://localhost:3000/image/alibaba', {
+        const response = await fetch(`http://localhost:3000/image/${id}`, {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ x, y, item: item.id })
@@ -48,6 +50,7 @@ function Game() {
 
     return (
         <>
+        <Link to='/' className='return'>Return</Link>
         <h2 className='result'>Found anything yet?</h2>
         <div className='select'>
             {items.map((item) => <button key={item.id} onClick={(e) => verifyClick(e, item)}>{item.name}</button>)}

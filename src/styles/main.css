@@ -4,6 +4,14 @@
     font-family: sans-serif;
 }
 
+.return {
+    color: white;
+    background-color: hsl(240 80 20);
+    border: 5px solid hsl(240 100 10);
+    padding: 20px 40px;
+    position: fixed;
+}
+
 .result {
     color: white;
     background-color: hsl(240 80 20);

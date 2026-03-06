@@ -1,10 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/main.css'
-import Game from './components/Game'
+import { createBrowserRouter, RouterProvider } from 'react-router'
+import routes from './routes'
+
+const router = createBrowserRouter(routes)
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Game />
+    <RouterProvider router={router} />
   </StrictMode>,
 )
