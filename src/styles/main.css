@@ -4,9 +4,61 @@
     font-family: sans-serif;
 }
 
-#root {
+:root {
     --main-color: hsl(240 80 20);
-    --border-color: hsl(from var(--main-color) h calc(s + 20) calc(l - 10))
+    --border-color: hsl(from var(--main-color) h calc(s + 20) calc(l - 10));
+}
+
+body {
+    background-color: var(--main-color);
+}
+
+main {
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.header {
+    color: white;
+    background-color: var(--border-color);
+    text-align: center;
+    padding: 20px;
+}
+
+.reference {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.scenes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.links {
+    display: grid;
+    grid-template-columns: repeat(2, 250px);
+    gap: 10px;
+}
+
+.link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+a:visited, a {
+    color: inherit;
+    text-decoration: none;
 }
 
 .box {

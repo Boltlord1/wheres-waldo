@@ -15,7 +15,24 @@ function Index() {
 
     return (
         <>
-        {images.map((image) => <Link key={image.id} to={`/${image.id}`}>{image.name}</Link>)}
+        <header>
+            <h1 className='header'>Where's Waldo?</h1>
+        </header>
+        <main>
+            <div className='reference'>
+                <img src='https://res.cloudinary.com/dhteb58tn/image/upload/v1772988446/waldo_reference.jpg' alt='characters' />
+                <h2>This is what you're looking for in each scene</h2>
+            </div>
+            <div className='scenes'>
+                <h2>Scenes</h2>
+                <div className='links'>
+                    {images.map((image) => <Link key={image.id} to={`/${image.id}`} className='link'>
+                        <img src={image.url} alt='' />
+                        <h3>{image.name}</h3>
+                    </Link>)} 
+                </div>
+            </div>
+        </main>
         </>
     )
 }
