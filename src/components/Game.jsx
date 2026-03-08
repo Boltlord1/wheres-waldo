@@ -3,19 +3,27 @@ import { Link, useParams } from 'react-router'
 
 function Game() {
     const { id } = useParams()
+    const [ uuid, setUuid ] = useState('')
     const [ image, setImage ] = useState({})
     const [ items, setItems ] = useState([])
+    const [ time, setTime ] = useState('0s')
 
     let coordinates = [0, 0]
     let timeout = false
 
     useEffect(() => {
+        async function createSession() {
+            const response = await fetch(`http://localhost:3000/session/${id}`, { method: 'POST' })
+            const json = await response.json()
+            setUuid(json)
+        }
         async function fetchData() {
             const response = await fetch(`http://localhost:3000/image/${id}`)
             const json = await response.json()
             setImage(json.image)
             setItems(json.items)
         }
+        createSession()
         fetchData()
     }, [])
 
@@ -29,15 +37,21 @@ function Game() {
 
     async function verifyClick(event, item) {
         const [ x, y ] = coordinates
-        const response = await fetch(`http://localhost:3000/image/${id}`, {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ x, y, item: item.id })
-        })
-        const json = await response.json()
         const list = document.querySelector('.select')
         list.classList.remove('display')
-        if (json === false) return
+        const response = await fetch('http://localhost:3000/session', {
+            method: 'PUT',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ x, y, item: item.id, uuid })
+        })
+        const json = await response.json()
+        if (json.result < 2) return
+        if (json.result === 3) {
+            const form = document.querySelector('.form')
+            form.classList.add('display')
+            setTime(`${Math.floor(json.time / 1000)}s`)
+            return
+        }
         const header = document.querySelector('.result')
         header.textContent = `You found ${item.name}!`
         header.classList.add('animate')
@@ -50,11 +64,17 @@ function Game() {
 
     return (
         <>
-        <Link to='/' className='return'>Return</Link>
-        <h2 className='result'>Found anything yet?</h2>
-        <div className='select'>
+        <Link to='/' className='return box'>Return</Link>
+        <h2 className='result box'>Found anything yet?</h2>
+        <div className='select box'>
             {items.map((item) => <button key={item.id} onClick={(e) => verifyClick(e, item)}>{item.name}</button>)}
         </div>
+        <form className='form box'>
+            <h2>You won in {time}!</h2>
+            <label htmlFor='username'>Enter your name:</label>
+            <input type='text' name='username' id='username' />
+            <button type='submit'>Submit</button>
+        </form>
         <img src={image.url} alt='' onClick={clickImage} className='image' />
         </>
     )
