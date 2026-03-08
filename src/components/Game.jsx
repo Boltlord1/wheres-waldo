@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useParams, useNavigate } from 'react-router'
 
 function Game() {
     const { id } = useParams()
@@ -8,6 +8,7 @@ function Game() {
     const [ items, setItems ] = useState([])
     const [ time, setTime ] = useState('0s')
 
+    const navigate = useNavigate()
     let coordinates = [0, 0]
     let timeout = false
 
@@ -62,6 +63,18 @@ function Game() {
         }, 3000)
     }
 
+    async function submitForm(event) {
+        event.preventDefault()
+        const formData = new FormData(event.target)
+        const user = formData.get('username')
+        await fetch('http://localhost:3000/session', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ uuid, user })
+        })
+        navigate('/')
+    }
+
     return (
         <>
         <Link to='/' className='return box'>Return</Link>
@@ -69,7 +82,7 @@ function Game() {
         <div className='select box'>
             {items.map((item) => <button key={item.id} onClick={(e) => verifyClick(e, item)}>{item.name}</button>)}
         </div>
-        <form className='form box'>
+        <form className='form box' onSubmit={submitForm}>
             <h2>You won in {time}!</h2>
             <label htmlFor='username'>Enter your name:</label>
             <input type='text' name='username' id='username' />
