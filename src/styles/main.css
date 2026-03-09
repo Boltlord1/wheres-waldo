@@ -75,6 +75,11 @@ a:visited, a {
     border-radius: 0;
 }
 
+.return.box,
+.return.box:visited {
+    color: white;
+}
+
 .result {
     font-size: 1.5rem;
     border-radius: 30px;
@@ -94,7 +99,20 @@ a:visited, a {
 }
 
 .select.display {
-    display: block;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.select > button {
+    border-radius: 25px;
+    padding: 10px;
+    flex: 1;
+}
+
+.select > button:hover {
+    background-color: hsl(0 0 80);
 }
 
 .form.display {

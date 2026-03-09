@@ -32,8 +32,8 @@ function Game() {
         coordinates = [event.pageX, event.pageY]
         const list = document.querySelector('.select')
         list.classList.add('display')
-        list.style.left = `${event.clientX}px`
-        list.style.top = `${event.clientY}px`
+        list.style.left = `calc(${event.clientX}px - 60px)`
+        list.style.top = `calc(${event.clientY}px - 150px)`
     }
 
     async function verifyClick(event, item) {
