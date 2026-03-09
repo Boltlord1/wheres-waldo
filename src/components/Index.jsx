@@ -3,12 +3,14 @@ import { Link } from 'react-router'
 
 function Index() {
     const [ images, setImages ] = useState([])
+    const [ reference, setRef ] = useState('')
 
     useEffect(() => {
         async function fetchImages() {
             const response = await fetch('http://localhost:3000/image')
             const json = await response.json()
-            setImages(json)
+            setImages(json.images)
+            setRef(json.reference)
         }
         fetchImages()
     }, [])
@@ -20,7 +22,7 @@ function Index() {
         </header>
         <main>
             <div className='reference'>
-                <img src='https://res.cloudinary.com/dhteb58tn/image/upload/v1772988446/waldo_reference.jpg' alt='characters' />
+                <img src={reference} alt='characters' />
                 <h2>This is what you're looking for in each scene</h2>
             </div>
             <div className='scenes'>
