@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router'
 
+const API_URL = import.meta.env.VITE_API_URL
 function Index() {
     const [ images, setImages ] = useState([])
     const [ reference, setRef ] = useState('')
 
     useEffect(() => {
         async function fetchImages() {
-            const response = await fetch('http://localhost:3000/image')
+            const response = await fetch(`${API_URL}/image`)
             const json = await response.json()
             setImages(json.images)
             setRef(json.reference)

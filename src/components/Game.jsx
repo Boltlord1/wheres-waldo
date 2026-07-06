@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useParams, useNavigate } from 'react-router'
 
+const API_URL = import.meta.env.VITE_API_URL
 function Game() {
     const { id } = useParams()
     const [ uuid, setUuid ] = useState('')
@@ -14,12 +15,12 @@ function Game() {
 
     useEffect(() => {
         async function createSession() {
-            const response = await fetch(`http://localhost:3000/session/${id}`, { method: 'POST' })
+            const response = await fetch(`${API_URL}/session/${id}`, { method: 'POST' })
             const json = await response.json()
             setUuid(json)
         }
         async function fetchData() {
-            const response = await fetch(`http://localhost:3000/image/${id}`)
+            const response = await fetch(`${API_URL}/image/${id}`)
             const json = await response.json()
             setImage(json.image)
             setItems(json.items)
@@ -40,7 +41,7 @@ function Game() {
         const [ x, y ] = coordinates
         const list = document.querySelector('.select')
         list.classList.remove('display')
-        const response = await fetch('http://localhost:3000/session', {
+        const response = await fetch(`${API_URL}/session`, {
             method: 'PUT',
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ x, y, item: item.id, uuid })
@@ -67,7 +68,7 @@ function Game() {
         event.preventDefault()
         const formData = new FormData(event.target)
         const user = formData.get('username')
-        await fetch('http://localhost:3000/session', {
+        await fetch(`${API_URL}/session`, {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ uuid, user })
